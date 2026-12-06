@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Guided read — Go First Principles</title>
+<meta name="description" content="The guided read: thirty-four lessons across eleven phases, each with ordered primary sources, mental models, code and a deliberate exercise." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=IBM+Plex+Mono:wght@300;400;500&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/src/styles.css" />
+</head>
+<body>
+<div class="progress"></div>
+
+<header class="site">
+  <div class="nav">
+    <a class="brand" href="index.html">
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+        <circle cx="10" cy="9" r="4.6" />
+        <circle cx="22" cy="9" r="4.6" />
+        <path d="M16 5.2c6.5 0 10.6 4.5 10.6 10.4S22.5 27 16 27 5.4 21.5 5.4 15.6 9.5 5.2 16 5.2Z" />
+        <circle cx="12.5" cy="14.6" r="1.55" fill="currentColor" stroke="none" />
+        <circle cx="19.5" cy="14.6" r="1.55" fill="currentColor" stroke="none" />
+        <path d="M14.6 19.2v3.4M17.4 19.2v3.4" />
+      </svg>
+      <b>Go</b>&nbsp;<span>first principles</span>
+    </a>
+    <nav class="links">
+      <a href="index.html">home</a>
+      <a href="roadmap.html">roadmap</a>
+      <a href="guide.html">guided read</a>
+      <a href="library.html">library</a>
+    </nav>
+    <a class="nav-cta" href="library.html"><span class="dot"></span>all sources</a>
+  </div>
+</header>
+
+<main>
+  <section style="padding-bottom:20px">
+    <div class="wrap">
+      <p class="eyebrow">guided read · 42 lessons</p>
+      <h1 style="max-width:14ch">Read it in order.</h1>
+      <p class="lede" style="margin-top:26px">
+        Each lesson gives you the mental model, the ordered primary sources, and an exercise that
+        forces the model into your hands. Read the sources first. Do not skip the exercise — the
+        exercise is the lesson, the reading is the reference.
+      </p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:24px;align-items:center">
+        <span class="chip cyan"><span class="dot"></span>progress <span id="guide-progress" class="mono">0/42</span></span>
+        <span class="chip">~39h reading</span>
+        <span class="chip">11 phases</span>
+        <a class="chip violet" href="#phase-runtime" style="text-decoration:none">skip to the runtime lab ↓</a>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:20px">
+    <div class="wrap guide-shell">
+      <aside class="side-nav" id="guide-nav"></aside>
+      <div id="guide-root"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-base" style="margin-top:0;border-top:0;padding-top:0">
+      <span>go first principles · guided read</span>
+      <span>sources checked against go.dev · dec 2026</span>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="/src/pages/guide.js"></script>
+</body>
+</html>

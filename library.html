@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Library — Go First Principles</title>
+<meta name="description" content="The full source library: Go documentation, the runtime source, design documents, books, talks and the distributed-systems papers behind backend engineering." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=IBM+Plex+Mono:wght@300;400;500&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/src/styles.css" />
+</head>
+<body>
+<div class="progress"></div>
+
+<header class="site">
+  <div class="nav">
+    <a class="brand" href="index.html">
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+        <circle cx="10" cy="9" r="4.6" />
+        <circle cx="22" cy="9" r="4.6" />
+        <path d="M16 5.2c6.5 0 10.6 4.5 10.6 10.4S22.5 27 16 27 5.4 21.5 5.4 15.6 9.5 5.2 16 5.2Z" />
+        <circle cx="12.5" cy="14.6" r="1.55" fill="currentColor" stroke="none" />
+        <circle cx="19.5" cy="14.6" r="1.55" fill="currentColor" stroke="none" />
+        <path d="M14.6 19.2v3.4M17.4 19.2v3.4" />
+      </svg>
+      <b>Go</b>&nbsp;<span>first principles</span>
+    </a>
+    <nav class="links">
+      <a href="index.html">home</a>
+      <a href="roadmap.html">roadmap</a>
+      <a href="guide.html">guided read</a>
+      <a href="library.html">library</a>
+    </nav>
+    <a class="nav-cta" href="guide.html"><span class="dot"></span>guided read</a>
+  </div>
+</header>
+
+<main>
+  <section style="padding-bottom:26px">
+    <div class="wrap">
+      <p class="eyebrow">the library · every source, one place</p>
+      <h1 style="max-width:18ch">Everything worth reading.</h1>
+      <p class="lede" style="margin-top:24px">
+        Documentation, specification sections, runtime source, design documents, talks, books and
+        papers. Depth is marked 1–3: <span class="mono" style="color:var(--cyan)">1</span> start here,
+        <span class="mono" style="color:var(--cyan)">2</span> working engineer,
+        <span class="mono" style="color:var(--cyan)">3</span> the deep end. Nothing here is a
+        listicle; every link is a primary or near-primary source.
+      </p>
+    </div>
+  </section>
+
+  <section style="padding-top:10px">
+    <div class="wrap">
+      <div class="searchbar">
+        <span class="mono" style="color:var(--muted)">/</span>
+        <input id="res-search" type="search" placeholder="filter by title, topic or note — e.g. scheduler, postgres, spec" aria-label="Search resources" />
+        <span class="cnt" id="res-count"></span>
+      </div>
+      <div class="filters" id="res-filters"></div>
+      <div class="res-grid" id="res-grid" style="margin-top:14px"></div>
+
+      <div class="callout amber" style="margin-top:42px">
+        <div class="ico">!</div>
+        <div>
+          <h4>On books you cannot link</h4>
+          <p>
+            Four of these are commercial and worth buying: <em>The Go Programming Language</em> (the
+            reference), <em>Designing Data-Intensive Applications</em> (the backend bible),
+            <em>Concurrency in Go</em> (the patterns), and <em>100 Go Mistakes</em> (the catalogue).
+            The free material covers 80% of the curriculum; these four are the remaining 20%.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-base" style="margin-top:0;border-top:0;padding-top:0">
+      <span>go first principles · library</span>
+      <span>links open in a new tab · no affiliate anything</span>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="/src/pages/library.js"></script>
+</body>
+</html>

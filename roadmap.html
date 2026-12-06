@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Roadmap — Go First Principles</title>
+<meta name="description" content="The full Go and backend engineering roadmap: eleven phases from toolchain to distributed systems, with lessons, reading and build milestones." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=IBM+Plex+Mono:wght@300;400;500&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/src/styles.css" />
+</head>
+<body>
+<div class="progress"></div>
+
+<header class="site">
+  <div class="nav">
+    <a class="brand" href="index.html">
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+        <circle cx="10" cy="9" r="4.6" />
+        <circle cx="22" cy="9" r="4.6" />
+        <path d="M16 5.2c6.5 0 10.6 4.5 10.6 10.4S22.5 27 16 27 5.4 21.5 5.4 15.6 9.5 5.2 16 5.2Z" />
+        <circle cx="12.5" cy="14.6" r="1.55" fill="currentColor" stroke="none" />
+        <circle cx="19.5" cy="14.6" r="1.55" fill="currentColor" stroke="none" />
+        <path d="M14.6 19.2v3.4M17.4 19.2v3.4" />
+      </svg>
+      <b>Go</b>&nbsp;<span>first principles</span>
+    </a>
+    <nav class="links">
+      <a href="index.html">home</a>
+      <a href="roadmap.html">roadmap</a>
+      <a href="guide.html">guided read</a>
+      <a href="library.html">library</a>
+    </nav>
+    <a class="nav-cta" href="guide.html"><span class="dot"></span>open the guide</a>
+  </div>
+</header>
+
+<main>
+  <section style="padding-bottom:30px">
+    <div class="wrap">
+      <p class="eyebrow">the whole path · one page</p>
+      <h1 style="max-width:16ch">The roadmap.</h1>
+      <p class="lede" style="margin-top:24px">
+        Phase order is not a preference, it is a dependency graph: value semantics before interfaces,
+        interfaces before the standard library's shapes, the runtime before performance, backend
+        before distributed. Tick lessons as you finish them — the state lives in your browser.
+      </p>
+
+      <div class="grid g4" style="margin:38px 0 30px">
+        <div class="stat"><b data-stat="lessons">34</b><span>lessons</span></div>
+        <div class="stat"><b data-stat="hours">30</b><span>hours of reading</span></div>
+        <div class="stat"><b data-stat="phases">11</b><span>phases in order</span></div>
+        <div class="stat"><b>3</b><span>build artefacts</span></div>
+      </div>
+
+      <div class="card" style="margin-bottom:12px">
+        <div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center">
+          <h4 style="margin:0">Your progress</h4>
+          <span class="mono" id="roadmap-progress-label" style="color:var(--muted)">0 / 34 lessons complete · 0%</span>
+        </div>
+        <div style="margin-top:18px;height:2px;background:var(--line);border-radius:1px;overflow:hidden">
+          <i id="roadmap-progress" style="display:block;height:100%;width:0;background:var(--accent);transition:width .4s"></i>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:20px">
+    <div class="wrap">
+      <div class="timeline" id="roadmap-root"></div>
+    </div>
+  </section>
+
+  <section class="tight">
+    <div class="wrap">
+      <div class="grid g3">
+        <div class="card reveal">
+          <h4>If you have 2 weeks</h4>
+          <p>Phases 00–03, plus the concurrency lessons on goroutines, channels and context. You will be able to read most Go codebases and write honest code.</p>
+        </div>
+        <div class="card reveal">
+          <h4>If you have 2 months</h4>
+          <p>Phases 00–07. Add the runtime phase and build the transactional API. This is the level most backend job descriptions actually ask for.</p>
+        </div>
+        <div class="card reveal">
+          <h4>If you want the depth</h4>
+          <p>All eleven phases. The distributed-systems phase is deliberately last: the papers land harder once you have felt a pool exhaust and a retry storm.</p>
+        </div>
+      </div>
+
+      <div class="callout" style="margin-top:36px">
+        <div class="ico">↺</div>
+        <div>
+          <h4>How to actually retain this</h4>
+          <p>
+            Read a lesson's sources first, then write the code from the exercise without looking.
+            Then break it: add a goroutine leak, remove the context, drop the transaction. Debug your
+            own sabotage. Spaced repetition beats coverage — one phase every two weeks with a rebuild
+            in between beats reading all eleven in a month.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-base" style="margin-top:0;border-top:0;padding-top:0">
+      <span>go first principles · roadmap</span>
+      <span><a href="guide.html">guided read</a> · <a href="library.html">library</a> · <a href="index.html#lab">scheduler model</a></span>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="/src/pages/roadmap.js"></script>
+</body>
+</html>

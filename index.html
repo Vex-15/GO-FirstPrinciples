@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Go First Principles — a field guide to Go and backend engineering</title>
+<meta name="description" content="A guided, primary-source curriculum for learning Go in depth: the language, the runtime, concurrency, backend systems and distributed architecture. With 3D models of the scheduler and garbage collector." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0e17'/%3E%3Cg fill='none' stroke='%23ebe8df' stroke-width='1.6'%3E%3Ccircle cx='10' cy='9' r='4'/%3E%3Ccircle cx='22' cy='9' r='4'/%3E%3Cpath d='M16 5.5c6.2 0 10 4.3 10 10S22.2 26.5 16 26.5 6 21.8 6 15.5 9.8 5.5 16 5.5Z'/%3E%3C/g%3E%3Cg fill='%23ebe8df'%3E%3Ccircle cx='12.6' cy='14.6' r='1.7'/%3E%3Ccircle cx='19.4' cy='14.6' r='1.7'/%3E%3C/g%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=IBM+Plex+Mono:wght@300;400;500&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/src/styles.css" />
+</head>
+<body>
+<div class="progress"></div>
+
+<header class="site">
+  <div class="nav">
+    <a class="brand" href="index.html">
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+        <circle cx="10" cy="9" r="4.6" />
+        <circle cx="22" cy="9" r="4.6" />
+        <path d="M16 5.2c6.5 0 10.6 4.5 10.6 10.4S22.5 27 16 27 5.4 21.5 5.4 15.6 9.5 5.2 16 5.2Z" />
+        <circle cx="12.5" cy="14.6" r="1.55" fill="currentColor" stroke="none" />
+        <circle cx="19.5" cy="14.6" r="1.55" fill="currentColor" stroke="none" />
+        <path d="M14.6 19.2v3.4M17.4 19.2v3.4" />
+      </svg>
+      <b>Go</b>&nbsp;<span>first principles</span>
+    </a>
+    <nav class="links">
+      <a href="index.html">home</a>
+      <a href="roadmap.html">roadmap</a>
+      <a href="guide.html">guided read</a>
+      <a href="library.html">library</a>
+    </nav>
+    <a class="nav-cta" href="roadmap.html"><span class="dot"></span>start 0.0</a>
+  </div>
+</header>
+
+<main>
+  <!-- ============ hero ============ -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">a field guide in 11 phases</p>
+        <h1>
+          <span class="line">Go engineering</span>
+          <span class="line">from first</span>
+          <span class="line g">principles.</span>
+        </h1>
+        <p class="lede">
+          Learn why the runtime schedules goroutines the way it does, read the specification
+          sections that actually matter, and build the services that survive production.
+          Every idea gets an explanation, a primary source, and an exercise.
+        </p>
+        <div class="hero-actions">
+          <a class="btn primary" href="roadmap.html">See the roadmap <span class="arr">→</span></a>
+          <a class="btn ghost" href="guide.html#phase-orientation">Start phase 0.0</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><b data-count="11">11</b><span>phases</span></div>
+          <div class="stat"><b data-count-lessons data-count="42">42</b><span>lessons</span></div>
+          <div class="stat"><b data-count-sources data-count="91">91</b><span>sources</span></div>
+          <div class="stat"><b data-count="3">3</b><span>builds</span></div>
+        </div>
+      </div>
+
+      <div class="figure">
+        <p class="fig-cap">fig. 0: what the runtime does with one goroutine</p>
+        <div class="fig-canvas"><canvas id="hero-canvas"></canvas></div>
+        <div class="fig-notes">
+          <div class="dash-note">2 KB stacks that grow by copying</div>
+          <div class="dash-note">Ps schedule the work, not the threads</div>
+          <div class="dash-note">Ms detach when a syscall blocks</div>
+        </div>
+        <p class="fig-out">runtime state <b>GOMAXPROCS=3 · 14 goroutines queued</b><span class="caret"></span></p>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-in">
+      <span>value semantics</span><span>gmp scheduler</span><span>tri-colour gc</span><span>escape analysis</span><span>happens-before</span><span>context trees</span><span>backpressure</span><span>idempotency keys</span><span>transactional outbox</span><span>raft</span><span>pprof</span><span>gomemlimit</span>
+      <span>value semantics</span><span>gmp scheduler</span><span>tri-colour gc</span><span>escape analysis</span><span>happens-before</span><span>context trees</span><span>backpressure</span><span>idempotency keys</span><span>transactional outbox</span><span>raft</span><span>pprof</span><span>gomemlimit</span>
+    </div>
+  </div>
+
+  <!-- ============ method ============ -->
+  <section>
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <p class="eyebrow">the method</p>
+          <h2>Most Go material teaches syntax. This teaches the machine.</h2>
+        </div>
+        <p class="small">
+          You can write Go for years without knowing why a goroutine is cheaper than a thread,
+          why a slice append sometimes corrupts its input, or why your p99 doubles at 80%
+          utilisation. Every one of those has a primary source.
+        </p>
+      </div>
+
+      <div class="grid g3">
+        <div class="card reveal">
+          <span class="kicker">01 — sources</span>
+          <h4>Read the source, not the summary</h4>
+          <p>
+            Every lesson links to the actual specification section, runtime file, design document
+            or paper. The spec is short. The scheduler design doc is shorter than most blog posts
+            about it. You are one click from the truth at all times.
+          </p>
+        </div>
+        <div class="card reveal">
+          <span class="kicker">02 — models</span>
+          <h4>Understand the runtime you ship</h4>
+          <p>
+            Goroutines are scheduled on your behalf. Memory is collected while your handlers run.
+            Two interactive 3D models let you watch the GMP scheduler move work and the tri-colour
+            collector mark a heap — the mechanisms behind most production surprises.
+          </p>
+        </div>
+        <div class="card reveal">
+          <span class="kicker">03 — constraints</span>
+          <h4>Build under real constraints</h4>
+          <p>
+            Standard library HTTP, Postgres, no framework. Every phase ends with something you
+            write and something you break on purpose: a leak, a race, a lost update, a retry
+            storm. The failure modes are the curriculum.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ quote ============ -->
+  <section class="tight">
+    <div class="wrap quote">
+      <blockquote>Don't communicate by sharing memory; share memory by communicating.</blockquote>
+      <cite>Rob Pike · the design premise of the entire runtime</cite>
+    </div>
+  </section>
+
+  <!-- ============ path ============ -->
+  <section>
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <p class="eyebrow">the path</p>
+          <h2>Eleven phases, in dependency order</h2>
+        </div>
+        <p class="small">
+          Skipping ahead is allowed — the prerequisites are printed on every lesson — but the
+          numbering exists because value semantics come before interfaces, and interfaces come
+          before the standard library's shapes.
+        </p>
+      </div>
+      <div class="phase-list" id="phases-root"></div>
+      <div style="margin-top:32px;display:flex;gap:12px;flex-wrap:wrap">
+        <a class="btn ghost" href="roadmap.html">The roadmap with dates <span class="arr">→</span></a>
+        <a class="btn ghost" href="guide.html">Read phase 0.0 now</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ scheduler lab ============ -->
+  <section id="lab">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <p class="eyebrow">interactive · 01</p>
+          <h2>The scheduler, in 3D</h2>
+        </div>
+        <p class="small">
+          <b>G</b> is a goroutine, <b>M</b> an OS thread, <b>P</b> a scheduling context. Watch run
+          queues fill, goroutines migrate between Ps, and an M detach when a goroutine blocks.
+        </p>
+      </div>
+
+      <div class="viz reveal">
+        <div class="viz-canvas">
+          <canvas id="sch-canvas"></canvas>
+        </div>
+        <div class="viz-panel">
+          <h4>Controls</h4>
+          <div class="viz-btns">
+            <button data-act="spawn">+10 goroutines</button>
+            <button data-act="burst">burst</button>
+            <button data-act="block">force syscall</button>
+            <button data-act="pause">pause</button>
+            <button data-act="reset">reset</button>
+          </div>
+
+          <h4>GOMAXPROCS</h4>
+          <div class="viz-btns">
+            <button data-procs="1">1</button>
+            <button data-procs="2">2</button>
+            <button data-procs="3" class="on">3</button>
+            <button data-procs="4">4</button>
+          </div>
+
+          <div class="meter">
+            <span>running</span><span data-m="running">0</span>
+            <div class="bar"><i data-bar="running"></i></div>
+            <span>runnable</span><span data-m="runnable">0</span>
+            <div class="bar"><i data-bar="runnable"></i></div>
+            <span>blocked</span><span data-m="blocked">0</span>
+            <span>live goroutines</span><span data-m="total">0</span>
+            <span>threads (M)</span><span data-m="ms">3</span>
+            <span>completed</span><span data-m="done">0</span>
+          </div>
+
+          <div class="legend">
+            <div><i style="background:#d6d2c6"></i> queued · local runq or global runq</div>
+            <div><i style="background:#a9baff"></i> running on an M with a P</div>
+            <div><i style="background:#d9c9a3"></i> blocked · M detached</div>
+          </div>
+
+          <div class="viz-log" id="sch-log"></div>
+        </div>
+      </div>
+      <div class="viz-cap">
+        <span>fig. 2 — illustrative model of the GMP scheduler</span>
+        <span>read: runtime/HACKING → phase 05</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ gopher ============ -->
+  <section id="gopher">
+    <div class="wrap gopher-grid">
+      <div>
+        <p class="eyebrow">field notes · the mascot</p>
+        <h2>A gopher, annotated.</h2>
+        <p class="lede" style="margin-top:22px">
+          The mascot is not decoration. Every part of this gopher maps to a mechanism you meet in
+          phases 04 and 05 — stacks that grow, a scheduler that wakes it, values that get copied,
+          and a collector that frees what can no longer be reached.
+        </p>
+        <div class="grid g2" style="margin-top:30px">
+          <div class="dash-note">Ears: the netpoller waking a parked goroutine.</div>
+          <div class="dash-note">Paws: values are copied, pointers are explicit.</div>
+          <div class="dash-note">Tail: 2 KB of stack, grown by copying.</div>
+          <div class="dash-note">Belly: the heap, marked while you serve.</div>
+        </div>
+      </div>
+
+      <div class="blueprint">
+        <svg viewBox="0 0 640 520" role="img" aria-label="Line drawing of a gopher annotated with runtime concepts">
+          <!-- annotation rules -->
+          <path class="bp-lead" d="M186 122 H150" />
+          <path class="bp-lead" d="M352 152 H452" />
+          <path class="bp-lead" d="M192 382 L150 366" />
+          <path class="bp-lead" d="M452 344 H512" />
+
+          <!-- ear labels -->
+          <text class="bp-label" x="24" y="100">EARS</text>
+          <text class="bp-label" x="24" y="116"><tspan class="hi">netpoller</tspan> wakeups</text>
+
+          <!-- eye labels -->
+          <text class="bp-label" x="462" y="142">EYES</text>
+          <text class="bp-label" x="462" y="158"><tspan class="hi">the spec</tspan>, twice</text>
+
+          <!-- paw labels -->
+          <text class="bp-label" x="24" y="356">PAWS</text>
+          <text class="bp-label" x="24" y="372"><tspan class="hi">values</tspan>, not refs</text>
+
+          <!-- tail labels -->
+          <text class="bp-label" x="520" y="332">TAIL</text>
+          <text class="bp-label" x="520" y="348"><tspan class="hi">2 kb</tspan> stack</text>
+
+          <!-- gopher -->
+          <g>
+            <circle class="bp-ear" cx="198" cy="118" r="22" />
+            <circle class="bp-ear" cx="402" cy="118" r="22" />
+            <circle class="bp-soft" cx="198" cy="118" r="9" />
+            <circle class="bp-soft" cx="402" cy="118" r="9" />
+
+            <ellipse class="bp-solid" cx="300" cy="172" rx="105" ry="87" />
+
+            <g class="bp-eye">
+              <circle class="bp-fill" cx="282" cy="158" r="6.5" />
+              <circle class="bp-fill" cx="318" cy="158" r="6.5" />
+            </g>
+
+            <ellipse class="bp-soft" cx="276" cy="214" rx="39" ry="27" />
+            <ellipse class="bp-soft" cx="324" cy="214" rx="39" ry="27" />
+
+            <path class="bp-fill" d="M289 192c4-9 18-9 22 0-2 12-7 16-11 16s-9-4-11-16Z" />
+            <rect class="bp-fill" x="289" y="222" width="11" height="23" rx="2" />
+            <rect class="bp-fill" x="301" y="222" width="11" height="23" rx="2" />
+
+            <path class="bp-soft" d="M240 208h-46M240 222h-44M360 208h46M360 222h44" />
+          </g>
+
+          <path class="bp-solid" d="M300 266c50 0 82 52 86 102 4 60-38 98-86 98s-90-38-86-98c4-50 36-102 86-102Z" />
+          <ellipse class="bp-soft" cx="300" cy="390" rx="56" ry="50" stroke-dasharray="3 5" />
+
+          <path class="bp-line" d="M232 336c-14 22-14 46-2 60" style="stroke-width:2.2" />
+          <path class="bp-line" d="M368 336c14 22 14 46 2 60" style="stroke-width:2.2" />
+          <circle class="bp-solid" cx="216" cy="402" r="17" />
+          <circle class="bp-solid" cx="384" cy="402" r="17" />
+
+          <ellipse class="bp-solid" cx="254" cy="464" rx="33" ry="14" />
+          <ellipse class="bp-solid" cx="346" cy="464" rx="33" ry="14" />
+
+          <path class="bp-tail bp-accent" d="M410 402c46-2 68-34 53-66" />
+
+          <!-- blueprint ticks -->
+          <g class="bp-soft" stroke-dasharray="2 6">
+            <path d="M28 24h24M40 12v24" />
+            <path d="M588 24h24M600 12v24" />
+            <path d="M28 496h24M40 484v24" />
+            <path d="M588 496h24M600 484v24" />
+          </g>
+        </svg>
+        <p class="fig-cap">fig. 1 — gopher, in section</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ projects ============ -->
+  <section>
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <p class="eyebrow">you will build</p>
+          <h2>Three artefacts, no tutorials</h2>
+        </div>
+        <p class="small">Each one is small enough to finish and deep enough to defend in an interview.</p>
+      </div>
+      <div class="grid g3">
+        <div class="card reveal">
+          <span class="chip green">phase 01–05</span>
+          <h4 style="margin-top:16px">A profiled CLI</h4>
+          <p style="margin-bottom:16px">
+            A log analyser with a worker pool, bounded memory, and a benchmark suite. You will cut
+            its allocations in half and prove it with benchstat.
+          </p>
+          <div class="subskills">
+            <span class="chip">flag</span><span class="chip">bufio</span><span class="chip">pprof</span><span class="chip">benchstat</span>
+          </div>
+        </div>
+        <div class="card reveal">
+          <span class="chip cyan">phase 06–08</span>
+          <h4 style="margin-top:16px">A transactional API</h4>
+          <p style="margin-bottom:16px">
+            JSON over net/http, Postgres with real transactions, idempotency keys, migrations,
+            graceful shutdown, structured logs and traces. No framework.
+          </p>
+          <div class="subskills">
+            <span class="chip">net/http</span><span class="chip">pgx</span><span class="chip">sqlc</span><span class="chip">otel</span>
+          </div>
+        </div>
+        <div class="card reveal">
+          <span class="chip violet">phase 09–10</span>
+          <h4 style="margin-top:16px">Ledgerline</h4>
+          <p style="margin-bottom:16px">
+            A usage-metering and billing service: idempotent ingest, transactional aggregation, an
+            outbox, multi-tenancy, SLOs, and a load test that proves the invariants.
+          </p>
+          <div class="subskills">
+            <span class="chip">outbox</span><span class="chip">sagas</span><span class="chip">k6</span><span class="chip">slos</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="index.html">
+          <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+            <circle cx="10" cy="9" r="4.6" />
+            <circle cx="22" cy="9" r="4.6" />
+            <path d="M16 5.2c6.5 0 10.6 4.5 10.6 10.4S22.5 27 16 27 5.4 21.5 5.4 15.6 9.5 5.2 16 5.2Z" />
+            <circle cx="12.5" cy="14.6" r="1.55" fill="currentColor" stroke="none" />
+            <circle cx="19.5" cy="14.6" r="1.55" fill="currentColor" stroke="none" />
+            <path d="M14.6 19.2v3.4M17.4 19.2v3.4" />
+          </svg>
+          <b>Go</b>&nbsp;<span>first principles</span>
+        </a>
+        <p class="small" style="margin-top:18px;max-width:32ch">
+          A reading-first curriculum for engineers who want the machine, not the memes. Curated,
+          ordered, and linked to primary sources.
+        </p>
+      </div>
+      <div>
+        <h4>curriculum</h4>
+        <a href="roadmap.html">Roadmap</a>
+        <a href="guide.html">Guided read</a>
+        <a href="library.html">Resource library</a>
+        <a href="index.html#lab">Scheduler model</a>
+      </div>
+      <div>
+        <h4>primary sources</h4>
+        <a href="https://go.dev/ref/spec" target="_blank" rel="noopener">Language spec</a>
+        <a href="https://go.dev/doc/effective_go" target="_blank" rel="noopener">Effective Go</a>
+        <a href="https://go.dev/blog" target="_blank" rel="noopener">The Go blog</a>
+        <a href="https://go.dev/src/runtime/HACKING" target="_blank" rel="noopener">runtime/HACKING</a>
+      </div>
+      <div>
+        <h4>papers</h4>
+        <a href="https://dl.acm.org/doi/10.1145/359576.359585" target="_blank" rel="noopener">Hoare, CSP (1978)</a>
+        <a href="https://raft.github.io/raft.pdf" target="_blank" rel="noopener">Raft</a>
+        <a href="https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf" target="_blank" rel="noopener">Dynamo</a>
+        <a href="https://dataintensive.net/" target="_blank" rel="noopener">DDIA</a>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>built for engineers who read · no tracking, no signup, progress stored in your browser</span>
+      <span>go 1.24+ · reviewed december 2026</span>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="/src/pages/home.js"></script>
+</body>
+</html>
